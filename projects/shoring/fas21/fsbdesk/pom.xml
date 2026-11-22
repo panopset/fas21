@@ -14,7 +14,7 @@
   <dependency>
    <groupId>com.panopset</groupId>
    <artifactId>fsbengine</artifactId>
-   <version>1.7.0</version>
+   <version>1.7.3</version>
   </dependency>
   <dependency>
    <groupId>com.panopset</groupId>
