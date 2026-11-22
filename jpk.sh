@@ -4,7 +4,8 @@ echo "JAVA_HOME is not defined, exiting."
 exit 1
 fi
 echo "Packaging apps for ${OSTYPE}..."
-source deploy.properties
+source ../panopset/deploy.properties
+source ../deploy.properties
 
 if [[ -z "${PV}" ]]; then
 echo "Exiting because PV is undefined"

@@ -1,7 +1,8 @@
 @echo off
 if [%ERRORLEVEL%] neq [0] exit /b %ERRORLEVEL%
+call readProps.cmd ..\panopset\deploy.properties
 call readProps.cmd deploy.properties
-call readProps.cmd ../panopset/appwin.properties
+call readProps.cmd ..\panopset\appwin.properties
 set R=%USERPROFILE%\.m2\repository
 set MP=^
 %R%/org/jetbrains/kotlin/kotlin-stdlib/%KV%/kotlin-stdlib-%KV%.jar;^

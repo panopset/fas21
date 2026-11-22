@@ -1,4 +1,5 @@
 @echo off
+call readProps.cmd ..\panopset\deploy.properties
 call readProps.cmd deploy.properties
 echo ERRORLEVEL is %ERRORLEVEL% at start of build.cmd.
 if [%ERRORLEVEL%] neq [0] exit /b %ERRORLEVEL%
