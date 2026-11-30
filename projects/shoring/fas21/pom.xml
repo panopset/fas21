@@ -5,7 +5,7 @@
     <groupId>com.panopset</groupId>
     <artifactId>fsb</artifactId>
     <packaging>pom</packaging>
-    <version>1.7.9</version>
+    <version>1.8.0</version>
     <properties>
         <!--
         Also update ../panopset/deploy.properties, and ../panopset/projects/beam/pom.xml and
