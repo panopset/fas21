@@ -1,4 +1,4 @@
-${@f index.html}
+${@f legacy.html}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,9 +12,12 @@ ${@f index.html}
 </head>
 <body>
     <header>
-        <h1>Fas21 Blackjack</h1>
+        <h1>Fas21 Blackjack Desktop Applications</h1>
     </header>
     <main>
+    <p>
+    <a href="/index.html">Home</a>
+    </p>
     <p>
     <h1>
     The first claim about this game is that it will only lead you to ruin whether, or not it has any bugs.
