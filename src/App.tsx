@@ -43,7 +43,7 @@ function AppContent() {
                       title="Test your pure card counting skills, by going through a shoe card by card."
                 >Test</Link>
                 <a href="/dt.html"
-                   title="Desktop."
+                   title="Desktop (caution: this is outside the game. To avoid losing your settings, open in new tab."
                 >Desk</a>
             </nav>
             <div hidden={!isHome}>
