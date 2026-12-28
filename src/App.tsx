@@ -35,7 +35,7 @@ function AppContent() {
                 >Home</Link>
                 <Link to="/strategy"
                       title="Basic Strategy Chart"
-                >Basic Strategy</Link>
+                >Basic</Link>
                 <Link to="/config"
                       title="Fas21 Blackjack Configuration"
                 >Config</Link>
@@ -44,7 +44,7 @@ function AppContent() {
                 >Test</Link>
                 <a href="/dt.html"
                    title="Desktop."
-                >Desktop</a>
+                >Desk</a>
             </nav>
             <div hidden={!isHome}>
                 <Fas21Felt
