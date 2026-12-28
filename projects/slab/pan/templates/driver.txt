@@ -16,7 +16,7 @@ ${@f dt.html}
     </header>
     <main>
     <p>
-    <a href="/index">Home</a>
+    <a href="/">Home</a>
     </p>
     <p>
     <h1>
