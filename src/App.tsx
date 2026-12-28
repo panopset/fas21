@@ -35,7 +35,7 @@ function AppContent() {
                 >Home</Link>
                 <Link to="/strategy"
                       title="Basic Strategy Chart"
-                >Basic Strategy Chart</Link>
+                >Basic Strategy</Link>
                 <Link to="/config"
                       title="Fas21 Blackjack Configuration"
                 >Config</Link>
