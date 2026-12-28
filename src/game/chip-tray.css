@@ -1,0 +1,183 @@
+.chip-tray {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--panel-bg);
+    box-shadow: var(--shadow-panel);
+}
+
+.chip-tray-streak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.chip-tray-streak-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.chip-tray-streak-item span {
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.chip-tray-streak-item strong {
+    flex: none;
+    color: var(--gold-light);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.chip-tray-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chip-tray-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chip-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 4.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.5rem;
+    background: var(--panel-raised);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.chip-option:hover:not(:disabled),
+.chip-option:focus-visible {
+    border-color: var(--gold-light);
+    background: rgba(221, 170, 51, 0.14);
+}
+
+.chip-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.chip-sprite {
+    display: block;
+    width: 64px;
+    height: 32px;
+    background-repeat: no-repeat;
+    background-size: 256px 64px;
+}
+
+.chip-tray-stacks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chip-tray-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.chip-tray-summary output {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.chip-tray-pile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chip-tray-pile output {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.chip-bankroll-stack {
+    position: relative;
+    width: 88px;
+    height: 48px;
+}
+
+.chip-stack-item {
+    position: absolute;
+}
+
+.player-hand-wager {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.player-hand-wager-pile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.player-hand-wager output {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+@media (max-width: 620px) {
+    .chip-tray {
+        width: 100%;
+        padding: 0.6rem;
+    }
+
+    .chip-tray-streak-item {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .chip-tray-content,
+    .chip-tray-stacks {
+        width: 100%;
+        gap: 0.75rem;
+    }
+
+    .chip-tray-options {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .chip-option {
+        flex: 1 1 4rem;
+        min-width: 4rem;
+    }
+
+    .chip-tray-pile {
+        flex-wrap: wrap;
+    }
+}

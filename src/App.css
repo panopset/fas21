@@ -1,0 +1,101 @@
+body.strategy-mistake {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(140, 24, 24, 0.42), transparent 48rem),
+        linear-gradient(145deg, #210b0b, #080606 72%);
+    transition: background 200ms ease;
+}
+
+.blackjack-felt {
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
+    margin: 0 auto;
+    padding: 0 0 2rem;
+}
+
+.dealer-hand-status {
+    color: var(--gold-light);
+}
+
+.game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.blackjack-felt > h1 {
+    color: var(--gold-light);
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.strategy-mistake-message {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 2px solid #ff8f8f;
+    border-radius: var(--radius-panel);
+    background-color: #3d0808;
+    color: #fff;
+    box-shadow: var(--shadow-panel);
+}
+
+.strategy-mistake-chart {
+    margin: 0.5rem 0 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    line-height: 1.4;
+    white-space: pre;
+}
+
+.strategy-mistake-chart code {
+    font: inherit;
+}
+
+.strategy-chart-page {
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
+    margin: 0 auto 2rem;
+}
+
+.strategy-chart-page h1 {
+    color: var(--gold-light);
+}
+
+.strategy-chart-page pre {
+    max-width: 100%;
+    overflow: auto;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-panel);
+    background: var(--panel-bg);
+    box-shadow: var(--shadow-panel);
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    line-height: 1.5;
+    white-space: pre;
+}
+
+.strategy-chart-page code {
+    font: inherit;
+}
+
+.linkButton {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 620px) {
+    .blackjack-felt {
+        width: calc(100% - 1.25rem);
+    }
+
+    .game-actions {
+        gap: 0.4rem;
+    }
+
+    .game-actions button {
+        flex: 1 1 auto;
+        min-height: 2.75rem;
+    }
+}

@@ -1,0 +1,215 @@
+:root {
+    color-scheme: dark;
+    --felt-border: #16a34a;
+    --felt: #075537;
+    --felt-deep: #043b2a;
+    --gold: #ddaa33;
+    --gold-light: #ffdd77;
+    --ink: #111111;
+    --page-bg: #04140f;
+    --panel-bg: #0b1c15;
+    --panel-raised: #12251b;
+    --text-main: #f5f3ec;
+    --text-muted: #b9c5ba;
+    --border-subtle: rgba(255, 255, 255, 0.16);
+    --link-color: #eeffee;
+    --link-visited-color: #ffcc00;
+    --link-current-color: #ffdd00;
+    --link-hover-color: #99ff99;
+    --link-active-color: #888888;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+    --font-mono: "DM Mono", ui-monospace, "Cascadia Code", "Courier New", monospace;
+    --content-width: 76rem;
+    --page-gutter: clamp(1rem, 4vw, 2rem);
+    --radius-panel: 0.75rem;
+    --shadow-panel: 0 0.75rem 2rem rgba(0, 0, 0, 0.28);
+
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background: var(--page-bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(22, 100, 63, 0.3), transparent 48rem),
+        linear-gradient(145deg, #07150f, #020907 72%);
+}
+
+#root {
+    min-height: 100vh;
+}
+
+body,
+button,
+input,
+select {
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 1.25rem 0;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+button {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(255, 221, 119, 0.55);
+    border-radius: 0.5rem;
+    background: var(--panel-raised);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--gold-light);
+    background: #1b3527;
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+input,
+select {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.4rem;
+    background: #08140e;
+    color: var(--text-main);
+}
+
+input[type="checkbox"] {
+    width: 1.1rem;
+    min-height: 1.1rem;
+    accent-color: var(--gold);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.linkButton:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+a:link,
+.linkButton {
+    color: var(--link-color);
+}
+
+a:visited {
+    color: var(--link-visited-color);
+}
+
+a[aria-current="page"] {
+    color: var(--link-current-color);
+}
+
+a:hover,
+.linkButton:hover {
+    color: var(--link-hover-color);
+}
+
+a:active,
+.linkButton:active {
+    color: var(--link-active-color);
+}
+
+.app-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
+    margin: 0 auto 1.25rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+    background: rgba(5, 18, 12, 0.88);
+    box-shadow: var(--shadow-panel);
+}
+
+.app-nav a {
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.app-nav a:hover,
+.app-nav a[aria-current="page"] {
+    background: rgba(221, 170, 51, 0.12);
+    color: var(--gold-light);
+}
+
+.app-footer {
+    width: min(var(--content-width), 100%);
+    margin: 1.5rem auto 0;
+    padding: 1rem 0 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.app-footer label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-right: 0.75rem;
+    color: var(--text-main);
+}
+
+@media (max-width: 420px) {
+    .app-nav {
+        justify-content: stretch;
+        gap: 0.15rem;
+        padding: 0.5rem;
+    }
+
+    .app-nav a {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.45rem;
+        text-align: center;
+        font-size: 0.875rem;
+    }
+}

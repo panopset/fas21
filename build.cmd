@@ -9,3 +9,5 @@ echo *******************************************************************
 echo *** Building %PAN%                                              ***
 echo *******************************************************************
 call mvn -f projects/shoring/%PAN%/ install
+rmdir /s /q dist
+npm run build

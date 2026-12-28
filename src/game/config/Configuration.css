@@ -1,0 +1,77 @@
+.configuration-page {
+    width: min(100%, 40rem);
+    margin: 0 auto 2rem;
+    padding: 0 var(--page-gutter);
+}
+
+.configuration-page h1 {
+    color: var(--gold-light);
+}
+
+.configuration-panel {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--panel-bg);
+    box-shadow: var(--shadow-panel);
+}
+
+.configuration-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.configuration-table th,
+.configuration-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.configuration-table tr:last-child th,
+.configuration-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.configuration-table th {
+    width: 58%;
+    font-weight: 600;
+}
+
+.configuration-table tr:hover {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.configuration-table input[type="checkbox"] {
+    width: 1.2rem;
+    min-height: 1.2rem;
+    margin: 0.25rem;
+    accent-color: var(--gold);
+}
+
+.configuration-currency {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.configuration-currency input {
+    width: 8rem;
+    max-width: 100%;
+}
+
+@media (max-width: 480px) {
+    .configuration-table th,
+    .configuration-table td {
+        padding: 0.7rem 0.55rem;
+    }
+
+    .configuration-table th {
+        width: 62%;
+    }
+
+    .configuration-table select {
+        max-width: 100%;
+    }
+}

@@ -52,7 +52,8 @@ It will be enough to trust in cosmic justice, should you foolishly decide to ign
 | Linux/Mac   | Windows    | Purpose                                            |
 |-------------|------------|----------------------------------------------------|
 | ./all.sh    | all.cmd    | Create fas21 locally in ~/projects/fas21/deploy.   |
-| ./run.sh    | TODO       | Run fas21 from local app created in all.sh.        |
+| ./runl.sh    | runl.cmd       | Run fas21 legacy desktop app from local app created in all.sh/cmd.        |
+| ./run.sh    | run.cmd       | Run fas21 react vite app locally.        |
 | ./update.sh | update.cmd | Update git.                                        |
 
 This project is deployable using [Panopset](https://panopset.com) dash.

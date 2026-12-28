@@ -1,0 +1,102 @@
+.card-stack {
+    position: relative;
+    display: inline-block;
+    width: 3.5in;
+    vertical-align: top;
+}
+
+.card-stack > .card-viewport {
+    position: absolute;
+    top: 0;
+    overflow: hidden;
+}
+
+.card-stack > .card-viewport:first-child {
+    position: relative; /* keeps the stack's height */
+}
+
+.card-viewport > .card {
+    display: block;
+}
+
+.card-stack-label {
+    position: absolute;
+    top: 0;
+}
+
+.dealer-hand-status {
+    margin: 0.75rem 0;
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+.card-row {
+    max-width: 100%;
+}
+
+.player-hands {
+    display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.player-hand {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: none;
+    overflow: visible;
+    margin: 0.75rem 0.4rem;
+    padding: 0.5rem;
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: rgba(5, 18, 12, 0.45);
+    vertical-align: top;
+}
+
+.player-hand-active {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 1px rgba(255, 221, 119, 0.2);
+}
+
+.player-hand-busted {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.player-hand-status {
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.half-cards .card-stack > .card-viewport {
+    width: 1.25in;
+    height: 0.875in;
+}
+
+.half-cards .card-stack > .card-viewport > .card {
+    width: 1.25in;
+    height: 1.75in;
+}
+
+@media (max-width: 620px) {
+    .card-row:not(.player-hand) {
+        width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .player-hands {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-bottom: 0.35rem;
+    }
+
+    .player-hand-status,
+    .dealer-hand-status {
+        font-size: 0.9rem;
+    }
+}
