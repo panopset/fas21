@@ -17,7 +17,7 @@ function AppContent() {
     const isHome = location.pathname === '/'
     const [numberOfDecks, setNumberOfDecks] = useState<number>(8)
     const [buyInCents, setBuyInCents] = useState<number>(30000)
-    const [minBetCents, setMinBetCents] = useState<number>(1500)
+    const [minBetCents, setMinBetCents] = useState<number>(500)
     const [maxBetCents, setMaxBetCents] = useState<number>(50000)
     const [betIncrementCents, setBetIncrementCents] = useState<number>(500)
     const [fastDeal, setFastDeal] = useState<boolean>(false)

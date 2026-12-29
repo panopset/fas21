@@ -479,11 +479,16 @@ export function Fas21Felt({
         })
         const playerHasBlackjack = playerCards.length === 1 && !roundWagers[0].isSplit &&
             playerCards[0].length === 2 && getHandTotal(playerCards[0]) === 21
+        const playerHasPush = !dealerHasBlackjack && playerCards.some((hand, index) => {
+            const evaluation = gameState.playerHandEvaluations[index]
+            return !evaluation.isBusted && !evaluation.isSurrendered &&
+                getHandTotal(hand) === dealerTotal
+        })
         const resultMessage = dealerHasBlackjack
             ? playerHasBlackjack
                 ? 'Dealer and player have blackjack; push.'
                 : 'Dealer has blackjack; player loses.'
-            : `Round settled. Dealer ${dealerBusted ? 'busted at' : 'total'} ${dealerTotal};`
+            : `Round settled. Dealer ${dealerBusted ? 'busted at' : 'total'} ${dealerTotal};${playerHasPush ? ' push.' : ''}`
         setMsg(
             `${resultMessage} wagered ${formatCurrency(wageredCents)}, ` +
             `returned ${formatCurrency(payoutCents)}.`
