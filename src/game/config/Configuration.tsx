@@ -14,6 +14,8 @@ type ConfigurationProps = {
     onBetIncrementChange: (amountCents: number) => void;
     fastDeal: boolean;
     onFastDealChange: (enabled: boolean) => void;
+    skipEasy: boolean;
+    onSkipEasyChange: (enabled: boolean) => void;
     dealerHitsSoft17: boolean;
     onDealerHitsSoft17Change: (enabled: boolean) => void;
     doubleAfterSplitAllowed: boolean;
@@ -41,6 +43,8 @@ export function Configuration({
                                   onBetIncrementChange,
                                   fastDeal,
                                   onFastDealChange,
+                                  skipEasy,
+                                  onSkipEasyChange,
                                   dealerHitsSoft17,
                                   onDealerHitsSoft17Change,
                                   doubleAfterSplitAllowed,
@@ -62,7 +66,7 @@ export function Configuration({
 
     return (
         <main className="configuration-page">
-            <h1>Fas21 Blackjack Configuration</h1>
+            <h1>Config</h1>
 
             <section className="configuration-panel" aria-label="Game settings">
                 <table className="configuration-table">
@@ -76,6 +80,17 @@ export function Configuration({
                                 checked={fastDeal}
                                 onChange={event => onFastDealChange(event.target.checked)}
                                 title="Skip showing hand result and just go to the next deal.  Having this option, by the way, is the whole reason I wrote this game."
+                            />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label htmlFor="skip-easy">Skip easy</label></th>
+                        <td>
+                            <input
+                                id="skip-easy"
+                                type="checkbox"
+                                checked={skipEasy}
+                                onChange={event => onSkipEasyChange(event.target.checked)}
                             />
                         </td>
                     </tr>

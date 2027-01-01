@@ -72,6 +72,23 @@ export class Strategy {
         return this.getAction(actionText, situation)
     }
 
+    getEasyRecommendation(situation: StrategySituation): StrategyCommand | null {
+        const hand = situation.handPlayer
+        if (!hand || hand.length === 0) return null
+
+        if (hand.length === 2 && hand[0].rank === hand[1].rank) {
+            const pairRank = hand[0].rank
+            if (pairRank === '8' || (pairRank === 'A' && !situation.isSplit)) return 'p'
+            if (pairRank !== '5' && hardCardValue(pairRank) !== 10) return null
+        }
+
+        const {total, isSoft} = getHandValue(hand)
+        if (isSoft) return total >= 20 ? 's' : null
+        if (total <= 7) return 'h'
+        if (total >= 17) return 's'
+        return null
+    }
+
     getHeaderFor(category: StrategyCategory | null): string {
         const header = this.headers[category ?? 'hard']
         if (!header) {

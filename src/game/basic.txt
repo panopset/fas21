@@ -30,6 +30,7 @@ split2  3  4  5  6  7  8  9  T  A
  9,9 P  P  P  P  P  S  P  P  S  S 
  A,A P  P  P  P  P  P  P  P  P  P 
 
+#Easy to remember lines are in green.
 #There are dozens of basic strategy charts, depending
 #on casino rules.
 #This chart covers most Western United States casinos.

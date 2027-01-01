@@ -21,6 +21,7 @@ function AppContent() {
     const [maxBetCents, setMaxBetCents] = useState<number>(50000)
     const [betIncrementCents, setBetIncrementCents] = useState<number>(500)
     const [fastDeal, setFastDeal] = useState<boolean>(false)
+    const [skipEasy, setSkipEasy] = useState<boolean>(false)
     const [dealerHitsSoft17, setDealerHitsSoft17] = useState<boolean>(true)
     const [doubleAfterSplitAllowed, setDoubleAfterSplitAllowed] = useState<boolean>(true)
     const [hitSplitAces, setHitSplitAces] = useState<boolean>(false)
@@ -55,6 +56,7 @@ function AppContent() {
                     maxBetCents={maxBetCents}
                     betIncrementCents={betIncrementCents}
                     fastDeal={fastDeal}
+                    skipEasy={skipEasy}
                     dealerHitsSoft17={dealerHitsSoft17}
                     doubleAfterSplitAllowed={doubleAfterSplitAllowed}
                     hitSplitAces={hitSplitAces}
@@ -79,6 +81,8 @@ function AppContent() {
                     onMaxBetChange={setMaxBetCents}
                     fastDeal={fastDeal}
                     onFastDealChange={setFastDeal}
+                    skipEasy={skipEasy}
+                    onSkipEasyChange={setSkipEasy}
                     dealerHitsSoft17={dealerHitsSoft17}
                     onDealerHitsSoft17Change={setDealerHitsSoft17}
                     doubleAfterSplitAllowed={doubleAfterSplitAllowed}

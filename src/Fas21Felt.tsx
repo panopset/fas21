@@ -16,6 +16,7 @@ type Fas21FeltProps = {
     maxBetCents: number;
     betIncrementCents: number;
     fastDeal: boolean;
+    skipEasy: boolean;
     dealerHitsSoft17: boolean;
     doubleAfterSplitAllowed: boolean;
     hitSplitAces: boolean;
@@ -107,6 +108,7 @@ export function Fas21Felt({
     minBetCents,
     maxBetCents,
     fastDeal,
+    skipEasy,
     dealerHitsSoft17,
     doubleAfterSplitAllowed,
     hitSplitAces,
@@ -125,6 +127,9 @@ export function Fas21Felt({
     const shoeRef = useRef(shoe)
     const shoeDeckCountRef = useRef(numberOfDecks)
     const strategyMistakeInHandRef = useRef(false)
+    const autoPlayingEasyDecisionRef = useRef(false)
+    const autoPlayedEasyDecisionInHandRef = useRef(false)
+    const manualDecisionInHandRef = useRef(false)
     const strategy = useMemo(() => new Strategy({
         decks: numberOfDecks,
         isDealerHitSoft17: dealerHitsSoft17,
@@ -258,6 +263,8 @@ export function Fas21Felt({
         setMsg("")
         setStrategyMistake(null)
         strategyMistakeInHandRef.current = false
+        autoPlayedEasyDecisionInHandRef.current = false
+        manualDecisionInHandRef.current = false
         const dealtDealerCards = [dealNextCard(), dealNextCard()]
         const dealtPlayerCards = [[dealNextCard(), dealNextCard()]]
         const dealerUpCard = dealtDealerCards[1]
@@ -289,6 +296,11 @@ export function Fas21Felt({
             dealerUpCard,
             handPlayer: activeHand,
             isSplit: activeHandWager.isSplit
+        }
+        if (autoPlayingEasyDecisionRef.current) {
+            autoPlayedEasyDecisionInHandRef.current = true
+        } else {
+            manualDecisionInHandRef.current = true
         }
         const recommendedAction = strategy.getRecommendation(situation)
         if (chosenAction === recommendedAction) {
@@ -382,6 +394,27 @@ export function Fas21Felt({
 	    setWagerState(current => debitChips(current, doubledAmountCents, buyInCents))
 	    dispatchGameAction({type: 'double', playerCards: nextPlayerCards})
 	}
+
+    useEffect(() => {
+        if (!skipEasy || !canActOnActiveHand || activeHandIndex === null ||
+            activeHand === undefined || activeHandWager === undefined) return
+
+        const easyAction = strategy.getEasyRecommendation({
+            dealerUpCard: dealerCards[1] ?? null,
+            handPlayer: activeHand,
+            isSplit: activeHandWager.isSplit
+        })
+        if (easyAction === null) return
+
+        autoPlayingEasyDecisionRef.current = true
+        try {
+            if (easyAction === 'h') hit()
+            else if (easyAction === 's') stand()
+            else if (easyAction === 'p') split()
+        } finally {
+            autoPlayingEasyDecisionRef.current = false
+        }
+    }, [activeHand, activeHandIndex, activeHandWager, canActOnActiveHand, dealerCards, skipEasy, strategy])
 	
 	function reset() {
         setStrategyMistake(null)
@@ -419,7 +452,9 @@ export function Fas21Felt({
         dealerResolutionRef.current = true
         setRoundStatus('dealer')
         setHiddenDealerCardId(null)
-        if (!strategyMistakeInHandRef.current) {
+        const wasSkippedHand = autoPlayedEasyDecisionInHandRef.current &&
+            !manualDecisionInHandRef.current
+        if (!strategyMistakeInHandRef.current && !wasSkippedHand) {
             setHandsSinceLastMistake(count => count + 1)
         }
         const finalDealerCards = [...dealerCards]
@@ -619,7 +654,7 @@ export function Fas21Felt({
             const handValue = getHandValue(hand)
             const isBlackjack = hand.length === 2 && handValue.total === 21 && !wager?.isSplit
             const handStatusText = isBlackjack
-                ? 'STOOD - Blackjack!'
+                ? 'Blackjack!'
                 : `${status} - ${handValue.isSoft ? 'Soft ' : 'Total '}${handValue.total}`
             return <div
                 className={`card-row player-hand${isActive ? ' player-hand-active' : ''}${evaluation?.isBusted ? ' player-hand-busted' : ''}`}
