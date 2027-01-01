@@ -635,7 +635,10 @@ export function Fas21Felt({
                 {wager &&
                     <div className="player-hand-wager">
                         <div className="player-hand-wager-pile">
-                            <ChipStack amountCents={wager.betCents} label={`Bet on hand ${handIndex + 1}`} />
+                            <ChipStack
+                                amountCents={wager.betCents}
+                                label={`Bet on hand ${handIndex + 1}`}
+                                halfSize={showHalfCards} />
                             <div>
                                 <strong>Bet</strong>
                                 <output>{formatCurrency(wager.betCents)}</output>
@@ -645,7 +648,8 @@ export function Fas21Felt({
                             <div className="player-hand-wager-pile">
                                 <ChipStack
                                     amountCents={wager.doubleBetCents}
-                                    label={`Double bet on hand ${handIndex + 1}`} />
+                                    label={`Double bet on hand ${handIndex + 1}`}
+                                    halfSize={showHalfCards} />
                                 <div>
                                     <strong>Double</strong>
                                     <output>{formatCurrency(wager.doubleBetCents)}</output>
@@ -683,6 +687,7 @@ export function Fas21Felt({
         </aside>}
     <h1>{msg}</h1>
         <ChipTray
+            halfSize={showHalfCards}
             nextBetCents={nextBetCents}
             chipsCents={chipsCents}
             netStakeCents={netStakeCents}

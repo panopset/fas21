@@ -18,12 +18,16 @@ const chipOptions: ChipOption[] = [
     {amount: 1000000, label: '$10,000', column: 3, row: 1},
     {amount: 10000000, label: '$100,000', column: 3, row: 0},
 ]
+const betChipOptions = chipOptions.filter(chip =>
+    chip.amount === 500 || chip.amount === 2500 || chip.amount === 10000
+)
 const stackDenominations = [...chipOptions].reverse()
 const chipStackOffsetPx = 1
 const chipSpriteHeightPx = 32
 const minimumChipStackHeightPx = 48
 
 type ChipTrayProps = {
+    halfSize: boolean;
     nextBetCents: number;
     chipsCents: number;
     netStakeCents: number;
@@ -55,16 +59,21 @@ function getStackChips(amountCents: number): ChipOption[] {
     return chips
 }
 
-export function ChipStack({amountCents, label}: {amountCents: number; label: string}) {
+export function ChipStack({
+    amountCents,
+    label,
+    halfSize = false
+}: {amountCents: number; label: string; halfSize?: boolean}) {
+    const scale = halfSize ? 0.5 : 1
     const stackChips = getStackChips(amountCents)
     const stackHeightPx = Math.max(
-        minimumChipStackHeightPx,
-        chipSpriteHeightPx + Math.max(0, stackChips.length - 1) * chipStackOffsetPx
+        minimumChipStackHeightPx * scale,
+        (chipSpriteHeightPx + Math.max(0, stackChips.length - 1) * chipStackOffsetPx) * scale
     )
 
     return <div
         className="chip-bankroll-stack"
-        style={{height: `${stackHeightPx}px`}}
+        style={{width: `${88 * scale}px`, height: `${stackHeightPx}px`}}
         role="img"
         aria-label={`${label}: ${formatCurrency(amountCents)}`}>
         {stackChips.map((chip, index) =>
@@ -74,9 +83,12 @@ export function ChipStack({amountCents, label}: {amountCents: number; label: str
                 aria-hidden="true"
                 style={{
                     backgroundImage: `url(${chipsSprite})`,
-                    backgroundPosition: `${-chip.column * 64}px ${-chip.row * 32}px`,
-                    left: `${index * 2}px`,
-                    bottom: `${index * chipStackOffsetPx}px`,
+                    width: `${64 * scale}px`,
+                    height: `${32 * scale}px`,
+                    backgroundSize: `${256 * scale}px ${64 * scale}px`,
+                    backgroundPosition: `${-chip.column * 64 * scale}px ${-chip.row * 32 * scale}px`,
+                    left: `${index * 2 * scale}px`,
+                    bottom: `${index * chipStackOffsetPx * scale}px`,
                     zIndex: index + 1
                 }}
             />
@@ -85,6 +97,7 @@ export function ChipStack({amountCents, label}: {amountCents: number; label: str
 }
 
 export function ChipTray({
+    halfSize,
     nextBetCents,
     chipsCents,
     netStakeCents,
@@ -96,6 +109,7 @@ export function ChipTray({
     onClearBet,
     disabled
 }: ChipTrayProps) {
+    const chipScale = halfSize ? 0.5 : 1
 
     return <section className="chip-tray" aria-label="Chip tray">
         <div className="chip-tray-streak" aria-label="Game counts">
@@ -116,7 +130,7 @@ export function ChipTray({
 
         <div className="chip-tray-content">
             <div className="chip-tray-options">
-                {chipOptions.map(chip =>
+                {betChipOptions.map(chip =>
                     <button
                         className="chip-option"
                         key={chip.label}
@@ -129,7 +143,10 @@ export function ChipTray({
                             aria-hidden="true"
                             style={{
                                 backgroundImage: `url(${chipsSprite})`,
-                                backgroundPosition: `${-chip.column * 64}px ${-chip.row * 32}px`
+                                width: `${64 * chipScale}px`,
+                                height: `${32 * chipScale}px`,
+                                backgroundSize: `${256 * chipScale}px ${64 * chipScale}px`,
+                                backgroundPosition: `${-chip.column * 64 * chipScale}px ${-chip.row * 32 * chipScale}px`
                             }}
                         />
                         <span>{chip.label}</span>
@@ -138,7 +155,7 @@ export function ChipTray({
             </div>
             <div className="chip-tray-stacks">
                 <div className="chip-tray-pile">
-                    <ChipStack amountCents={chipsCents} label="Chips" />
+                    <ChipStack amountCents={chipsCents} label="Chips" halfSize={halfSize} />
                     <div>
                         <strong>Chips</strong>
                         <output>{formatCurrency(chipsCents)}</output>
@@ -156,7 +173,7 @@ export function ChipTray({
                 </div>
                 {!disabled &&
                     <div className="chip-tray-pile">
-                        <ChipStack amountCents={nextBetCents} label="Next bet" />
+                        <ChipStack amountCents={nextBetCents} label="Next bet" halfSize={halfSize} />
                         <div>
                             <strong>Next bet</strong>
                             <output>{formatCurrency(nextBetCents)}</output>
