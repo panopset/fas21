@@ -557,27 +557,41 @@ export function Fas21Felt({
     }, [executeKeyCommand, isActive, shoe])
 
     return <main className={`blackjack-felt${showHalfCards ? ' half-cards' : ''}`}>
-        {dealerCards.length > 0 &&
-            <div className="dealer-hand-status" aria-live="polite">
-                Dealer {roundStatus === 'player' ? 'up card' : 'total'}:{' '}
-                {roundStatus === 'player'
-                    ? dealerCards[1]?.rank
-                    : getHandTotal(dealerCards)}
-            </div>}
-        <div className="card-row"><div className="card-stack" style={{width: `${dealerCardStackWidthInches}in`}}>
-            {dealerCards.map(function(d, index) {
-                return <div
-                        className="card-viewport"
-                        style={{ left: `${index * cardOffsetInches * cardScale}in`, zIndex: index + 1 }}
-                        key={d.id}>
-                    <img
-                        className="card"
-                        src={filterDealerCardDisplay(d, index)}
-                        alt={`card ${index}`}
-                    />
+        <div className="dealer-area">
+            <div className="dealer-section">
+                {dealerCards.length > 0 &&
+                    <div className="dealer-hand-status" aria-live="polite">
+                        Dealer {roundStatus === 'player' ? 'up card' : 'total'}:{' '}
+                        {roundStatus === 'player'
+                            ? dealerCards[1]?.rank
+                            : getHandTotal(dealerCards)}
+                    </div>}
+                <div className="card-row"><div className="card-stack" style={{width: `${dealerCardStackWidthInches}in`}}>
+                    {dealerCards.map(function(d, index) {
+                        return <div
+                                className="card-viewport"
+                                style={{ left: `${index * cardOffsetInches * cardScale}in`, zIndex: index + 1 }}
+                                key={d.id}>
+                            <img
+                                className="card"
+                                src={filterDealerCardDisplay(d, index)}
+                                alt={`card ${index}`}
+                            />
+                        </div>
+                    })}
+                </div></div>
+            </div>
+            <aside className="dealer-summary" aria-label="Stake and buy-ins">
+                <div>
+                    <strong>Stake</strong>
+                    <output>{formatCurrency(netStakeCents)}</output>
                 </div>
-            })}
-        </div></div>
+                <div>
+                    <strong>Buy-ins</strong>
+                    <output>{buyInCount}</output>
+                </div>
+            </aside>
+        </div>
         <div className="player-hands">
         {playerCards.map((hand, handIndex) => {
             const evaluation = gameState.playerHandEvaluations[handIndex]
@@ -690,8 +704,6 @@ export function Fas21Felt({
             halfSize={showHalfCards}
             nextBetCents={nextBetCents}
             chipsCents={chipsCents}
-            netStakeCents={netStakeCents}
-            buyInCount={buyInCount}
             maxBetCents={maxBetCents}
             handsSinceLastMistake={handsSinceLastMistake}
             hiLoCount={showCount ? hiLoCount : null}

@@ -29,7 +29,7 @@ function AppContent() {
 
     return (
         <>
-            <nav className="app-nav" aria-label="Main navigation">
+            <nav className={`app-nav${showHalfCards ? ' half-cards' : ''}`} aria-label="Main navigation">
                 <Link to="/"
                       title="Fas21 Blackjack Game"
                 >Home</Link>
