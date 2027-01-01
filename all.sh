@@ -1,4 +1,4 @@
 #!/bin/bash
-./build.sh
+./buildl.sh
 ./jpk.sh
-
+./build.sh

@@ -15,7 +15,7 @@ Here are the other claims:
 * It is your responsibility to independently verify the basic strategy [table](projects/shoring/fas21/fsbengine/src/main/resources/basic.txt) used by this game.
   * Fas21 is open source, so you are free to make corrections.
 * I have seen many people at the tables who have not memorized the basic strategy. They may as well play the
-slots. Fas21 might help people, who decide to blackjack, last longer at the tables.
+slots. Fas21 might help people, who decide to play blackjack, last longer at the tables.
 
 
 ## Projects
@@ -34,7 +34,6 @@ additional provisions:
 ## Fas21 Provision 1
 
 Under no circumstances is Fas21 Blackjack, or any of its derivatives, to be used to drive a real money game.
-The sole purpose is to help people, who decide they want to play blackjack, last a little longer at the tables.
 
 ## Fas21 Provision 2
 
@@ -51,8 +50,10 @@ It will be enough to trust in cosmic justice, should you foolishly decide to ign
 
 | Linux/Mac   | Windows    | Purpose                                            |
 |-------------|------------|----------------------------------------------------|
-| ./all.sh    | all.cmd    | Create fas21 locally in ~/projects/fas21/deploy.   |
-| ./runl.sh    | runl.cmd       | Run fas21 legacy desktop app from local app created in all.sh/cmd.        |
+| ./all.sh    | all.cmd    | Create both the legacy desktop app and the react app.   |
+| ./buildl.sh | buildl.cmd | Create fas21 legacy desktop app in ~/projects/fas21/deploy. |
+| ./build.sh | build.cmd | Create fas21 react app in dist. |
+| ./runl.sh    | runl.cmd       | Run fas21 legacy desktop app from local desktop app.        |
 | ./run.sh    | run.cmd       | Run fas21 react vite app locally.        |
 | ./update.sh | update.cmd | Update git.                                        |
 

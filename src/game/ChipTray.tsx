@@ -100,8 +100,12 @@ export function ChipTray({
     return <section className="chip-tray" aria-label="Chip tray">
         <div className="chip-tray-streak" aria-label="Game counts">
             <div className="chip-tray-streak-item" aria-label="Basic strategy streak">
-                <span>Hands since last basic strategy mistake</span>
-                <strong aria-live="polite">{handsSinceLastMistake}</strong>
+                {nextBetCents === 0
+                    ? <span>Please place your bet.</span>
+                    : <>
+                        <span>Hands since last basic strategy mistake</span>
+                        <strong aria-live="polite">{handsSinceLastMistake}</strong>
+                    </>}
             </div>
             {hiLoCount !== null &&
                 <div className="chip-tray-streak-item" aria-label="Current Hi-Lo count">

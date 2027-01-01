@@ -20,6 +20,7 @@ export function DetailsFull({dspDtls}: DetailsFullProps) {
                 <a href="https://letsencrypt.com">Letsencrypt</a> ~&nbsp;
                 <b>Host:&nbsp;</b><a href="https://digitalocean.com">Digitalocean</a> ~&nbsp;
                 <b>Source:&nbsp;</b><a href="https://github.com/panopset/fas21">github:/panopset/fas21</a> ~&nbsp;
+                <b>Version:&nbsp;</b>202701010101 ~&nbsp;
             </>
         )
     } else {
