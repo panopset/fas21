@@ -21,6 +21,7 @@ type Fas21FeltProps = {
     hitSplitAces: boolean;
     allowSurrender: boolean;
     showHalfCards: boolean;
+    showDealerDetails: boolean;
     isActive: boolean;
 };
 
@@ -111,6 +112,7 @@ export function Fas21Felt({
     hitSplitAces,
     allowSurrender,
     showHalfCards,
+    showDealerDetails,
     isActive
 }: Fas21FeltProps) {
     const [gameState, dispatchGameAction] = useReducer(gameReducer, initialGameState);
@@ -559,7 +561,7 @@ export function Fas21Felt({
     return <main className={`blackjack-felt${showHalfCards ? ' half-cards' : ''}`}>
         <div className="dealer-area">
             <div className="dealer-section">
-                {dealerCards.length > 0 &&
+                {showDealerDetails && dealerCards.length > 0 &&
                     <div className="dealer-hand-status" aria-live="polite">
                         Dealer {roundStatus === 'player' ? 'up card' : 'total'}:{' '}
                         {roundStatus === 'player'
@@ -612,7 +614,7 @@ export function Fas21Felt({
                         : evaluation?.isComplete
                             ? 'COMPLETE'
                             : isActive
-                                ? 'ACTIVE - YOUR TURN'
+                                ? 'ACTIVE'
                                 : 'WAITING'
             const handValue = getHandValue(hand)
             const isBlackjack = hand.length === 2 && handValue.total === 21 && !wager?.isSplit

@@ -22,34 +22,38 @@ type ConfigurationProps = {
     onHitSplitAcesChange: (enabled: boolean) => void;
     allowSurrender: boolean;
     onAllowSurrenderChange: (enabled: boolean) => void;
+    showDealerDetails: boolean;
+    onShowDealerDetailsChange: (enabled: boolean) => void;
     showHalfCards: boolean;
     onShowHalfCardsChange: (enabled: boolean) => void;
 };
 
 export function Configuration({
-    numberOfDecks,
-    onNumberOfDecksChange,
-    buyInCents,
-    onBuyInChange,
-    minBetCents,
-    onMinBetChange,
-    maxBetCents,
-    onMaxBetChange,
-    betIncrementCents,
-    onBetIncrementChange,
-    fastDeal,
-    onFastDealChange,
-    dealerHitsSoft17,
-    onDealerHitsSoft17Change,
-    doubleAfterSplitAllowed,
-    onDoubleAfterSplitAllowedChange,
-    hitSplitAces,
-    onHitSplitAcesChange,
-    allowSurrender,
-    onAllowSurrenderChange,
-    showHalfCards,
-    onShowHalfCardsChange,
-}: ConfigurationProps) {
+                                  numberOfDecks,
+                                  onNumberOfDecksChange,
+                                  buyInCents,
+                                  onBuyInChange,
+                                  minBetCents,
+                                  onMinBetChange,
+                                  maxBetCents,
+                                  onMaxBetChange,
+                                  betIncrementCents,
+                                  onBetIncrementChange,
+                                  fastDeal,
+                                  onFastDealChange,
+                                  dealerHitsSoft17,
+                                  onDealerHitsSoft17Change,
+                                  doubleAfterSplitAllowed,
+                                  onDoubleAfterSplitAllowedChange,
+                                  hitSplitAces,
+                                  onHitSplitAcesChange,
+                                  allowSurrender,
+                                  onAllowSurrenderChange,
+                                  showDealerDetails,
+                                  onShowDealerDetailsChange,
+                                  showHalfCards,
+                                  onShowHalfCardsChange,
+                              }: ConfigurationProps) {
 
     function parseCents(value: string): number {
         const dollars = Number(value)
@@ -58,11 +62,23 @@ export function Configuration({
 
     return (
         <main className="configuration-page">
-        <h1>Fas21 Blackjack Configuration</h1>
+            <h1>Fas21 Blackjack Configuration</h1>
 
-        <section className="configuration-panel" aria-label="Game settings">
-            <table className="configuration-table">
-                <tbody>
+            <section className="configuration-panel" aria-label="Game settings">
+                <table className="configuration-table">
+                    <tbody>
+                    <tr>
+                        <th scope="row"><label htmlFor="fast-deal">Fast deal</label></th>
+                        <td>
+                            <input
+                                id="fast-deal"
+                                type="checkbox"
+                                checked={fastDeal}
+                                onChange={event => onFastDealChange(event.target.checked)}
+                                title="Skip showing hand result and just go to the next deal.  Having this option, by the way, is the whole reason I wrote this game."
+                            />
+                        </td>
+                    </tr>
                     <tr>
                         <th scope="row"><label htmlFor="number-of-decks">Number of Decks</label></th>
                         <td>
@@ -188,7 +204,7 @@ export function Configuration({
                     </tr>
                     <tr>
                         <th scope="row">
-                            <label htmlFor="show-half-cards">Show half cards</label>
+                            <label htmlFor="show-half-cards">Small screen</label>
                         </th>
                         <td>
                             <input
@@ -200,23 +216,22 @@ export function Configuration({
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label htmlFor="fast-deal">Fast deal</label></th>
+                        <th scope="row"><label htmlFor="show-dealer-details">Show dealer details</label></th>
                         <td>
                             <input
-                                id="fast-deal"
+                                id="show-dealer-details"
                                 type="checkbox"
-                                checked={fastDeal}
-                                onChange={event => onFastDealChange(event.target.checked)}
-                                title="Skip showing hand result and just go to the next deal.  Having this option, by the way, is the whole reason I wrote this game."
+                                checked={showDealerDetails}
+                                onChange={event => onShowDealerDetailsChange(event.target.checked)}
                             />
                         </td>
                     </tr>
-                </tbody>
-            </table>
-        </section>
-        {minBetCents > maxBetCents &&
-            <p role="alert">Min Bet must not be greater than Max Bet.</p>}
-        <DynamicFooter/>
+                    </tbody>
+                </table>
+            </section>
+            {minBetCents > maxBetCents &&
+                <p role="alert">Min Bet must not be greater than Max Bet.</p>}
+            <DynamicFooter/>
         </main>
     )
 }

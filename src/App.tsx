@@ -26,6 +26,7 @@ function AppContent() {
     const [hitSplitAces, setHitSplitAces] = useState<boolean>(false)
     const [allowSurrender, setAllowSurrender] = useState<boolean>(false)
     const [showHalfCards, setShowHalfCards] = useState<boolean>(true)
+    const [showDealerDetails, setShowDealerDetails] = useState<boolean>(false)
 
     return (
         <>
@@ -59,6 +60,7 @@ function AppContent() {
                     hitSplitAces={hitSplitAces}
                     allowSurrender={allowSurrender}
                     showHalfCards={showHalfCards}
+                    showDealerDetails={showDealerDetails}
                     isActive={isHome}
                 />
             </div>
@@ -87,6 +89,8 @@ function AppContent() {
                     onAllowSurrenderChange={setAllowSurrender}
                     showHalfCards={showHalfCards}
                     onShowHalfCardsChange={setShowHalfCards}
+                    showDealerDetails={showDealerDetails}
+                    onShowDealerDetailsChange={setShowDealerDetails}
                 />}/>
                 <Route path="/test" element={<SkillTest/>}/>
             </Routes>
