@@ -30,6 +30,7 @@ type ChipTrayProps = {
     halfSize: boolean;
     nextBetCents: number;
     chipsCents: number;
+    buyInCount: number;
     maxBetCents: number;
     handsSinceLastMistake: number;
     hiLoCount: number | null;
@@ -98,6 +99,7 @@ export function ChipTray({
     halfSize,
     nextBetCents,
     chipsCents,
+    buyInCount,
     maxBetCents,
     handsSinceLastMistake,
     hiLoCount,
@@ -155,6 +157,12 @@ export function ChipTray({
                     <div>
                         <strong>Chips</strong>
                         <output>{formatCurrency(chipsCents)}</output>
+                    </div>
+                </div>
+                <div className="chip-tray-pile">
+                    <div>
+                        <strong>Buy-ins</strong>
+                        <output>{buyInCount}</output>
                     </div>
                 </div>
                 {!disabled &&

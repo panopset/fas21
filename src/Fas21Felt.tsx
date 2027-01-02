@@ -618,14 +618,10 @@ export function Fas21Felt({
                     })}
                 </div></div>
             </div>
-            <aside className="dealer-summary" aria-label="Stake and buy-ins">
+            <aside className="dealer-summary" aria-label="Stake">
                 <div>
                     <strong>Stake</strong>
                     <output>{formatCurrency(netStakeCents)}</output>
-                </div>
-                <div>
-                    <strong>Buy-ins</strong>
-                    <output>{buyInCount}</output>
                 </div>
             </aside>
         </div>
@@ -741,6 +737,7 @@ export function Fas21Felt({
             halfSize={showHalfCards}
             nextBetCents={nextBetCents}
             chipsCents={chipsCents}
+            buyInCount={buyInCount}
             maxBetCents={maxBetCents}
             handsSinceLastMistake={handsSinceLastMistake}
             hiLoCount={showCount ? hiLoCount : null}
